@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pass-Fail</title>
+    <style>
+      body {
+        background-color: rgb(84, 152, 253);
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        animation: bodyAnimation 5s ease-in-out infinite;
+      }
+      .heading {
+        text-align: center;
+        color: rgb(255, 251, 0);
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 50px;
+       
+      }
+   
+      .first {
+        width: 350px;
+        height: auto;
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 15px;
+        border: rgba(255, 255, 255, 0.332) 2px solid;
+        text-align: center;
+        padding: 25px;
+        margin: 20px;
+        transition: 0.5s linear;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-60%,-60%);
+      }
+    
+      button {
+        padding: 10px 20px;
+        border: none;
+        outline: none;
+        background-color: rgb(84, 152, 253);
+        color: white;
+        font-size: 16px;
+        border-radius: 20px;
+        cursor: pointer;
+        margin-top: 15px;
+        display: block;
+        margin-left: 40%;
+        transition: 0.5s linear;
+      }
+
+      button:hover {
+        background-color: rgb(255, 221, 0);
+        transform: scale(1.1);
+        filter: drop-shadow(0 5px 15px rgb(255, 234, 0));
+        color: black;
+      }
+
+      .first:hover,
+      {
+        transform: scale(1.1);
+        filter: glow(0 5px 15px rgba(255, 255, 255, 0.5));
+        background-color: rgba(255, 255, 255, 0.4);
+        box-shadow: 0 5px 15px rgba(255, 255, 255, 0.5);
+      }
+
+      input{
+        border-radius: 10px;
+        padding: 10px;
+        margin: 10px;
+        border: none;
+
+      }
+
+
+      @keyframes bodyAnimation {
+        0% {
+          background-color: rgb(84, 152, 253);
+        }
+        50% {
+          background-color: rgb(255, 153, 204);
+        }
+        100% {
+          background-color: rgb(84, 152, 253);
+        }
+      }
+    </style>
+</head>
+<body><div class="first">
+    <h1 class="heading">Pass-Fail Calculator</h1>
+    <p>Enter Your Marks</p>
+    <input type="number" id="num1" placeholder="Marks in first subject">
+    <input type="number" id="num2"  placeholder="Marks in second subject">
+    <input type="number" id="num3"  placeholder="Marks in third subject">
+
+    <button onclick="marksCalculator()">Result</button>
+
+    <div id="result" style="padding-top: 10px;"></div>
+
+    </div>
+
+
+    <script>
+        function marksCalculator(){
+            let num1= document.getElementById("num1").value;
+            let num2= document.getElementById("num2").value;
+            let num3= document.getElementById("num3").value;
+
+            a=Number(num1);
+            b=Number(num2);
+            c=Number(num3);
+
+            let total = (a + b + c) ;
+
+            if(isNaN(a) || isNaN(b) || isNaN(c)  ){
+                document.getElementById("result").innerText="Enter Valid marks";
+
+            }
+
+              else if (total>300){
+                document.getElementById("result").innerText="Wrong! Max Marks are 300."
+            }
+
+
+            else if (total >=150 ){
+                document.getElementById("result").innerText="Congrats! You are Pass."
+            }
+
+          
+
+            else{
+                document.getElementById("result").innerText="You are Fail."
+            }
+
+
+        }
+    </script>
+    
+</body>
+</html>
